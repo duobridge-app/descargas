@@ -1,0 +1,5 @@
+https://duobridge-studio.vercel.app/descargas/DuoBridge.exe
+https://duobridge-studio.vercel.app/voz/duobridge-voz-1.zip
+https://duobridge-studio.vercel.app/voz/duobridge-voz-2.zip
+https://duobridge-studio.vercel.app/voz/duobridge-voz-3.zip
+https://duobridge-studio.vercel.app/buscador/duobridge-buscador-1-3.14.zip

@@ -1,0 +1,24 @@
+# Copia los archivos de instalación a la versión «archivos» y comprueba que han llegado enteros.
+name: Publicar archivos
+on:
+  push:
+    paths: [SHA256SUMS.txt, .github/workflows/publicar.yml]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y comprobar
+        run: |
+          mkdir archivos && cd archivos
+          xargs -P 3 -n 1 curl -fsSLO --retry 3 < ../origen.txt
+          sha256sum -c ../SHA256SUMS.txt
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view archivos >/dev/null 2>&1 || gh release create archivos --title "DuoBridge para Windows" --notes "Archivos de instalación. Descárgalos desde https://duobridge.pages.dev"
+          gh release upload archivos archivos/* SHA256SUMS.txt --clobber
